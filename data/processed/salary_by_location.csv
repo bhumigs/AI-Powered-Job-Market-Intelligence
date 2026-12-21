@@ -1,0 +1,322 @@
+location,job_count,median_salary
+Medinipur(Paschim Medinipur),17,2875000.0
+"Hybrid - Pune, Bengaluru, Delhi / NCR",10,2812500.0
+Shimoga,21,2150000.0
+"Hybrid - Chennai, Bengaluru",17,2000000.0
+"Gurugram, Mumbai (All Areas)",11,2000000.0
+"Hybrid - Noida, Pune, Bengaluru",10,2000000.0
+Krishnagiri,12,1950000.0
+Pune(Hinjewadi Phase 2),11,1900000.0
+Hybrid - Pune,131,1900000.0
+"Hybrid - Pune, Chennai, Bengaluru",27,1875000.0
+"Hybrid - Hyderabad, Bengaluru, Delhi / NCR",19,1750000.0
+Hybrid - Pimpri-Chinchwad,11,1750000.0
+Hybrid - Bhor,12,1700000.0
+Hybrid - Mulshi,12,1700000.0
+Hybrid - Daund,12,1700000.0
+Hybrid - Junnar,12,1700000.0
+Hybrid - Kheda,12,1700000.0
+Hybrid - Indapur,12,1700000.0
+Hybrid - Purandhar,12,1700000.0
+Hybrid - Shirur,12,1700000.0
+Hybrid - Velhe,12,1700000.0
+Hybrid - Ambegaon,12,1700000.0
+Hybrid - Baramati,12,1700000.0
+Hybrid - Mawal,12,1700000.0
+"Hybrid - Hyderabad, Pune, Bengaluru",46,1675000.0
+"Hybrid - Hyderabad, Gurugram, Bengaluru",10,1675000.0
+"Hybrid - Hyderabad, Chennai, Bengaluru",64,1625000.0
+Hybrid - Bengaluru,277,1550000.0
+"Gurugram, Bengaluru",15,1500000.0
+"Pune, Delhi / NCR, Mumbai (All Areas)",13,1500000.0
+Hybrid - Chennai,73,1500000.0
+"Hybrid - Pune, Bengaluru, Mumbai (All Areas)",20,1500000.0
+Hybrid - Hyderabad,144,1500000.0
+"Hybrid - Hyderabad, Pune",11,1500000.0
+"Kolkata, Hyderabad, Bengaluru",13,1400000.0
+Tumkur,11,1400000.0
+"Hybrid - Bengaluru, Mumbai (All Areas)",17,1400000.0
+Hybrid - Gurugram,64,1400000.0
+"Hyderabad, Pune",21,1350000.0
+"Hybrid - Pune, Bengaluru",16,1300000.0
+"Hyderabad, Bengaluru, Mumbai (All Areas)",32,1300000.0
+"Hybrid - Hyderabad, Bengaluru",24,1250000.0
+"Hyderabad, Pune, Bengaluru",80,1200000.0
+"Pune, Bengaluru, Mumbai (All Areas)",34,1200000.0
+"Pune, Bengaluru, Delhi / NCR",10,1175000.0
+Naidupet,13,1150000.0
+"Pune, Chennai, Bengaluru",25,1150000.0
+Medak,10,1112500.0
+"Hyderabad, Mumbai (All Areas)",13,1100000.0
+Hybrid - Kochi,10,1050000.0
+Dahej,29,1050000.0
+"Hybrid - Hyderabad, Bengaluru, Mumbai (All Areas)",15,1050000.0
+Moradabad,10,975000.0
+"Bengaluru, Mumbai (All Areas)",28,950000.0
+"Pune, Bengaluru",45,925000.0
+Hyderabad(Kompally),10,912500.0
+Hybrid - Noida,25,900000.0
+"Mumbai, Navi Mumbai",13,850000.0
+"Mumbai, Bengaluru",12,837500.0
+"Hyderabad, Bengaluru, Delhi / NCR",22,825000.0
+"Chennai, Bengaluru, Mumbai (All Areas)",16,825000.0
+"Bengaluru, Delhi / NCR, Mumbai (All Areas)",32,825000.0
+"Hyderabad, Bengaluru",99,800000.0
+Ballari,10,737500.0
+Karimnagar,13,725000.0
+Mathura,16,725000.0
+"Pune, Ahmedabad, Mumbai (All Areas)",20,700000.0
+"Gurugram, Bengaluru, Mumbai (All Areas)",18,700000.0
+"Hyderabad, Coimbatore, Bengaluru",11,700000.0
+"Nashik, Pune(Chakan), Aurangabad",14,700000.0
+Bawal,11,675000.0
+"Chennai, Bengaluru",106,650000.0
+Palwal,12,643750.0
+Bharuch,13,625000.0
+"Hybrid - Noida, Gurugram, Delhi / NCR",11,625000.0
+"Pune, Chennai",19,625000.0
+Tiruppur,14,620000.0
+Remote,771,600000.0
+"Pune, Mumbai (All Areas)",39,600000.0
+"Kochi, Chennai, Bengaluru",10,600000.0
+Udupi,10,575000.0
+Bareilly,17,575000.0
+"Nashik, Pune(Chakan +1), Aurangabad",16,575000.0
+Bangalore Rural,27,570000.0
+Mumbai(Lower Parel),13,570000.0
+Belgaum,13,550000.0
+Bhiwadi,20,550000.0
+"Mumbai, Navi Mumbai, Mumbai (All Areas)",37,550000.0
+"Noida, Delhi / NCR",46,550000.0
+"Hyderabad, Chennai, Bengaluru",473,550000.0
+"Hyderabad, Chennai",41,550000.0
+"Nashik, Pune, Aurangabad",13,550000.0
+"Thane, Mumbai (All Areas)",25,550000.0
+Bengaluru(Hebbal),12,550000.0
+Manesar,58,543750.0
+"Mumbai Suburban, Navi Mumbai, Mumbai (All Areas)",65,537500.0
+"Chennai, Coimbatore",22,537500.0
+"Mumbai, Mumbai (All Areas)",21,525000.0
+"Bangalore Rural, Bengaluru",55,525000.0
+Aurangabad,155,525000.0
+Hyderabad,1242,525000.0
+Pune(Baner),52,512500.0
+Vellore,11,512500.0
+Vijayawada,36,512500.0
+"New Delhi, Faridabad, Delhi / NCR",10,500000.0
+Siliguri,15,500000.0
+Greater Noida,108,500000.0
+"Dubai, Chennai, United Arab Emirates",18,500000.0
+Gurugram(Sector 18),10,500000.0
+"Mumbai Suburban, Thane, Mumbai (All Areas)",12,500000.0
+"Mumbai Suburban, Mumbai (All Areas)",49,500000.0
+Mangaluru,23,500000.0
+Hyderabad(Banjara hills),20,500000.0
+Pune(Viman Nagar),29,500000.0
+Panchkula,17,500000.0
+Pune(Hinjewadi),11,500000.0
+Chennai(Egmore),16,500000.0
+Bengaluru(Koramangala),39,500000.0
+Sanand,22,495000.0
+Karnal,10,487500.0
+Jamnagar,22,487500.0
+Gurugram(Udyog Vihar Phase 5),10,480000.0
+Pune,1055,475000.0
+Bengaluru,2273,475000.0
+Neemrana,13,475000.0
+Pune(Chakan),151,475000.0
+Pune(Talegaon +2),13,475000.0
+Bengaluru(M.G Road),14,462500.0
+Mundra,10,462500.0
+Bangalore/Bengaluru,40,450000.0
+Gurugram,1260,450000.0
+Bengaluru(HSR Layout),58,450000.0
+Bengaluru(Indira Nagar),23,450000.0
+Pune(Chakan +1),43,450000.0
+Pune(Magarpatta),13,450000.0
+Mumbai,341,450000.0
+"Navi Mumbai, Mumbai (All Areas)",51,450000.0
+Dombivli,13,450000.0
+"New Delhi, Gurugram, Delhi / NCR",111,450000.0
+Hybrid - Ahmedabad,15,450000.0
+"Hyderabad, Gurugram",16,450000.0
+Anantapur,14,450000.0
+Mumbai(Andheri West),18,444000.0
+"Chennai, Coimbatore, Bengaluru",26,443750.0
+Kannur,14,437500.0
+Noida(Sector 62),34,437500.0
+"Mumbai, Mumbai Suburban",28,437500.0
+Chennai(Sriperumbudur ),10,437500.0
+Ranchi,33,437500.0
+Kota,18,437500.0
+Kolkata(Salt Lake),21,437500.0
+Jammu,15,425000.0
+"Ahmedabad, Rajkot, Surat",11,425000.0
+"Gurugram, Delhi / NCR",87,425000.0
+Noida,899,425000.0
+Hyderabad(Gachibowli),26,425000.0
+Kanpur,43,425000.0
+"Ahmedabad, Surat, Vadodara",18,425000.0
+Chennai(Perungudi),24,425000.0
+Thiruvananthapuram,41,425000.0
+"Noida, Gurugram, Delhi / NCR",194,425000.0
+Chennai,1224,425000.0
+Pune(Kalyani Nagar),13,425000.0
+Sonipat,32,422500.0
+Ahmedabad(Ahmedabad Cantonment),12,422500.0
+Tirupati,11,420000.0
+Gandhinagar,47,420000.0
+"Noida, Greater Noida, Delhi / NCR",28,418750.0
+"Ahmedabad, Vadodara",16,418750.0
+Gurugram(Udyog Vihar Phase 4),12,417500.0
+Faridabad,128,416250.0
+Pune(Swar Gate),20,412500.0
+Chennai(Ambattur Industrial Estate),10,400000.0
+Noida(Sector 135),10,400000.0
+"New Delhi, Gurugram",53,400000.0
+Bahadurgarh,18,400000.0
+Boisar,14,400000.0
+Gurugram(Sohna Road),14,400000.0
+Mohali,130,400000.0
+Mumbai(Andheri),11,400000.0
+Mumbai Suburban,175,400000.0
+Ludhiana,103,400000.0
+Mumbai(Mulund West),13,400000.0
+Navi Mumbai,361,400000.0
+"Navi Mumbai, Pune, Mumbai (All Areas)",13,400000.0
+Visakhapatnam,33,400000.0
+Hyderabad(HITEC City),28,400000.0
+"Kochi, Ernakulam",24,400000.0
+"Noida, New Delhi, Gurugram",99,400000.0
+"Noida, Gurugram",89,400000.0
+Virar,10,395000.0
+"Gandhinagar, Ahmedabad",26,393750.0
+Pune(Chakan +2),10,393750.0
+Hyderabad(Kondapur),19,390000.0
+"Mumbai, Mumbai Suburban, Mumbai (All Areas)",71,387500.0
+Guwahati,19,387500.0
+Gurugram(Sector 49),15,387500.0
+"Madurai, Chennai, Coimbatore",19,387500.0
+Mysuru(Bannimantap),16,381250.0
+Baddi,14,381250.0
+Vadodara,171,375000.0
+"Hyderabad, Chennai, Mumbai (All Areas)",16,375000.0
+Amritsar,24,375000.0
+Rajkot,61,375000.0
+Bengaluru(Jayanagar),11,375000.0
+"Noida, New Delhi",21,375000.0
+Pimpri-Chinchwad,34,375000.0
+Bengaluru(Electronics City Phase 1),13,375000.0
+Thane,133,375000.0
+Noida(Sector 63),32,371000.0
+Bengaluru(Whitefield),58,368750.0
+Salem,14,368750.0
+Chennai(Guindy),14,368750.0
+Bhiwandi,20,367500.0
+Bengaluru(Kaikondrahalli),11,362500.0
+Navsari,10,362500.0
+Palghar,11,362500.0
+Jaipur,288,362500.0
+Tiruchirapalli,27,362500.0
+Ahmedabad,623,362500.0
+Bengaluru(Bellandur),20,361250.0
+Hyderabad(Madhapur),61,360000.0
+Pune(Kharadi),33,360000.0
+Greater Noida(Greater Noida West),13,360000.0
+Kolkata,360,355000.0
+Hyderabad(Jubilee Hills),16,355000.0
+"Thane, Panvel, Navi Mumbai",19,350000.0
+Sriperumbudur,10,350000.0
+"Thane, Navi Mumbai, Mumbai (All Areas)",164,350000.0
+Bengaluru(Marathahalli),30,350000.0
+Surat,193,350000.0
+"Noida, Ghaziabad, Greater Noida",19,350000.0
+"Noida, New Delhi, Delhi / NCR",46,350000.0
+"Mumbai Suburban, Thane, Navi Mumbai",17,350000.0
+Ghaziabad,116,350000.0
+Mumbai Suburban(Goregaon),10,350000.0
+Bengaluru(Electronic City),23,350000.0
+Nashik,82,350000.0
+Madurai(Madurai Main),10,350000.0
+"Mohali, Chandigarh",71,350000.0
+Lucknow,115,350000.0
+Jodhpur,51,350000.0
+Agra,33,350000.0
+Kochi,171,350000.0
+Mumbai(Nariman Point),11,350000.0
+Ahmednagar,10,350000.0
+Kozhikode,28,348750.0
+Pune(Chinchwad),12,346500.0
+"Ahmedabad, Surat",10,343750.0
+Madurai,18,343750.0
+Varanasi,22,343750.0
+Nashik(Ambad),10,343750.0
+Patna,30,343750.0
+Vapi,37,337500.0
+Chandigarh,134,337500.0
+"Noida, Ghaziabad, New Delhi",14,337500.0
+Pune(Bavdhan),11,337500.0
+Rohtak,13,337500.0
+"Noida, New Delhi, Greater Noida",10,337500.0
+Nagpur,160,337500.0
+Gurugram(Sector 48),13,336000.0
+Mumbai(Andheri East),32,333750.0
+Halol,22,331250.0
+Hosur,33,330000.0
+Ahmedabad(Navrangpura),11,330000.0
+Pune(Pimpri Chinchwad),15,330000.0
+"Thane, Navi Mumbai",69,325000.0
+Bengaluru(Brookefield),12,325000.0
+Sonipat(Kundli),17,325000.0
+Gurugram(Sector 44),27,325000.0
+Hubli,17,325000.0
+"Mumbai, Thane",12,325000.0
+Meerut,10,325000.0
+"Kadapa, Vijayawada, Visakhapatnam",12,325000.0
+Udaipur,50,325000.0
+Jaipur(Vaishali Nagar),17,325000.0
+Mysuru,83,325000.0
+Mumbai(Malad West),25,325000.0
+"Mohali, Chandigarh, Kharar",27,325000.0
+"Noida, Greater Noida",38,325000.0
+Chennai(Ambattur),52,325000.0
+Coimbatore,189,325000.0
+"Noida, Ghaziabad, Delhi / NCR",29,312500.0
+Chennai(Kovilambakkam),10,312500.0
+Ahmedabad(Prahlad Nagar),23,312500.0
+Aligarh,12,312500.0
+Jalandhar,31,312500.0
+Vasai,38,312000.0
+Noida(Sector 18),10,310000.0
+Ankleshwar,24,306250.0
+Jamshedpur,16,306250.0
+Ahmedabad(Makarba),20,306250.0
+Raipur,54,300000.0
+"Bangalore Rural, Bengaluru(Sarjapur  Road)",14,300000.0
+Chennai(Mylapore),11,300000.0
+"Mohali, Chandigarh, Panchkula",75,300000.0
+"Mumbai, Thane, Navi Mumbai",60,300000.0
+Pune(Hadapsar),21,300000.0
+Kochi(Kakkanad),15,300000.0
+Zirakpur,19,300000.0
+Panipat,12,300000.0
+Gurgaon/ Gurugram,18,300000.0
+Thrissur,23,287500.0
+"Faridabad, Gurugram, Delhi / NCR",15,287500.0
+Gurgaon/Gurugram,70,281250.0
+Chennai(Nungambakkam),20,281250.0
+Chennai(T Nagar),21,275000.0
+"Udaipur, Jaipur, Jodhpur",11,275000.0
+Ernakulam,28,272500.0
+Hyderabad(Ameerpet),12,270000.0
+Panvel,17,270000.0
+Goregaon,20,268750.0
+"Anantapur, Kurnool, Tadpatri",11,262500.0
+Ambattur,10,260000.0
+"Pimpri-Chinchwad, Pune",49,250000.0
+Lucknow(Gomti Nagar),22,240000.0
+Chennai(Thousand Lights +2),11,200000.0
+Kolkata(Sector 5 Salt Lake),15,187500.0
+Jaipur(Mansarovar),11,187500.0
+Hyderabad(Begumpet),40,175000.0
+Hyderabad(Kukatpally),25,162500.0
