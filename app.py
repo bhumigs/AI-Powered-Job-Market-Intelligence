@@ -26,8 +26,14 @@ COLUMNS = [
     "minimumSalary", "maximumSalary", "currency", "jobDescription"
 ]
 
+LOCATION_ALIASES = [
+    "location", "job_location", "city", "job_city",
+    "joblocation", "jobLocation"
+]
+
 
 def load_data():
+
     if DATA_FILE.exists():
         df = pd.read_csv(DATA_FILE)
     elif INITIAL_FILE.exists():
@@ -35,11 +41,33 @@ def load_data():
     else:
         df = pd.DataFrame(columns=COLUMNS)
 
+    # Automatically detect location column
+    column_lookup = {
+        str(col).strip().lower(): col for col in df.columns
+    }
+
+    location_col = next(
+        (column_lookup[name.lower()]
+         for name in LOCATION_ALIASES
+         if name.lower() in column_lookup
+         and df[column_lookup[name.lower()]].notna().any()),
+        None
+    )
+
+    if location_col and location_col != "jobLocation":
+        if "jobLocation" not in df.columns:
+            df["jobLocation"] = df[location_col]
+        else:
+            existing = df["jobLocation"].fillna("").astype(str).str.strip()
+            df["jobLocation"] = existing.where(
+                existing != "", df[location_col]
+            )
+
     for col in COLUMNS:
         if col not in df.columns:
             df[col] = ""
 
-    return df[COLUMNS]
+    return df[COLUMNS].copy()
 
 
 def save_data(df):
@@ -91,11 +119,27 @@ if menu == "Dashboard":
         with right:
             st.subheader("Top Hiring Locations")
 
-            locations = df["jobLocation"].value_counts().head(10).reset_index()
-            locations.columns = ["Location", "Openings"]
+            locations_chart = (
+                df["jobLocation"]
+                .dropna()
+                .astype(str)
+                .str.strip()
+            )
+
+            locations_chart = locations_chart[
+                locations_chart != ""
+            ]
+
+            locations_chart = (
+                locations_chart.value_counts()
+                .head(10)
+                .reset_index()
+            )
+
+            locations_chart.columns = ["Location", "Openings"]
 
             fig = px.bar(
-                locations,
+                locations_chart,
                 x="Location",
                 y="Openings"
             )
@@ -152,14 +196,10 @@ elif menu == "Add Job Opening":
         if submitted:
 
             if not title or not company or not location:
-                st.error(
-                    "Please enter job title, company and location."
-                )
+                st.error("Please enter job title, company and location.")
 
             elif max_exp < min_exp or max_salary < min_salary:
-                st.error(
-                    "Maximum values cannot be lower than minimum values."
-                )
+                st.error("Maximum values cannot be lower than minimum values.")
 
             else:
 
@@ -186,7 +226,6 @@ elif menu == "Add Job Opening":
                 save_data(df)
 
                 st.success("Job opening added successfully!")
-
                 st.rerun()
 
 
@@ -206,10 +245,7 @@ elif menu == "Manage Jobs":
 
         job_ids = df["job_id"].astype(str).tolist()
 
-        selected_id = st.selectbox(
-            "Select Job ID",
-            job_ids
-        )
+        selected_id = st.selectbox("Select Job ID", job_ids)
 
         selected = df[
             df["job_id"].astype(str) == selected_id
@@ -220,23 +256,19 @@ elif menu == "Manage Jobs":
         with st.form("edit_form"):
 
             new_title = st.text_input(
-                "Job Title",
-                str(selected["title"])
+                "Job Title", str(selected["title"])
             )
 
             new_company = st.text_input(
-                "Company",
-                str(selected["companyName"])
+                "Company", str(selected["companyName"])
             )
 
             new_location = st.text_input(
-                "Location",
-                str(selected["jobLocation"])
+                "Location", str(selected["jobLocation"])
             )
 
             new_skills = st.text_area(
-                "Skills",
-                str(selected["tagsAndSkills"])
+                "Skills", str(selected["tagsAndSkills"])
             )
 
             update = st.form_submit_button("Save Changes")
@@ -256,7 +288,6 @@ elif menu == "Manage Jobs":
                 save_data(df)
 
                 st.success("Job updated successfully!")
-
                 st.rerun()
 
         if st.button("Delete Selected Job", type="primary"):
@@ -269,7 +300,6 @@ elif menu == "Manage Jobs":
             save_data(df)
 
             st.success("Job deleted.")
-
             st.rerun()
 
 
@@ -303,8 +333,16 @@ elif menu == "Search Jobs":
 
         filtered = filtered[mask]
 
+    # Get every unique non-empty location
+
     locations = sorted(
-        df["jobLocation"].dropna().astype(str).unique()
+        df["jobLocation"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+        .loc[lambda x: x != ""]
+        .unique()
+        .tolist()
     )
 
     if locations:
@@ -317,18 +355,22 @@ elif menu == "Search Jobs":
         if selected_location != "All":
 
             filtered = filtered[
-                filtered["jobLocation"].astype(str)
+                filtered["jobLocation"].astype(str).str.strip()
                 == selected_location
             ]
 
+    else:
+
+        st.warning(
+            "No location data found. Check the location column "
+            "in your original dataset."
+        )
+
     st.write(f"Matching jobs: {len(filtered)}")
 
-    st.dataframe(
-        filtered,
-        use_container_width=True
-    )
+    st.dataframe(filtered, use_container_width=True)
 
-    # Corrected CSV Download Button
+    # CSV Download
 
     csv_data = filtered.to_csv(index=False).encode("utf-8")
 
