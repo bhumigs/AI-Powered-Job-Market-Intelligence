@@ -3,7 +3,6 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from pathlib import Path
-from urllib.parse import quote_plus
 import uuid
 
 # ==========================================
@@ -73,6 +72,8 @@ def load_data():
                 else ""
             )
 
+    # Generate missing job IDs
+
     data["job_id"] = (
         data["job_id"]
         .fillna("")
@@ -99,6 +100,7 @@ def load_data():
 
 
 def save_data(data):
+
     data.to_csv(DATA_FILE, index=False)
 
 
@@ -131,7 +133,6 @@ menu = st.sidebar.radio(
         "Dashboard",
         "Add Job Opening",
         "Manage Jobs",
-        "Search & Apply",
         "Application Tracker"
     ]
 )
@@ -147,7 +148,10 @@ if menu == "Dashboard":
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Total Job Openings", len(df))
+    c1.metric(
+        "Total Job Openings",
+        len(df)
+    )
 
     c2.metric(
         "Companies",
@@ -165,7 +169,10 @@ if menu == "Dashboard":
         )
     ]
 
-    c4.metric("My Applications", len(applications))
+    c4.metric(
+        "My Applications",
+        len(applications)
+    )
 
     if not df.empty:
 
@@ -190,10 +197,14 @@ if menu == "Dashboard":
                 roles,
                 x="Openings",
                 y="Role",
-                orientation="h"
+                orientation="h",
+                title="Top 10 Job Roles"
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
 
         with right:
 
@@ -212,13 +223,17 @@ if menu == "Dashboard":
 
             fig = px.bar(
                 locations,
-                x="Openings",
-                y="Location"
+                x="Location",
+                y="Openings",
+                title="Top 10 Hiring Locations"
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
 
-        st.subheader("My Application Status Overview")
+        st.subheader("Application Status Overview")
 
         if not applications.empty:
 
@@ -228,7 +243,10 @@ if menu == "Dashboard":
                 .reset_index()
             )
 
-            status_counts.columns = ["Status", "Applications"]
+            status_counts.columns = [
+                "Status",
+                "Applications"
+            ]
 
             fig = px.pie(
                 status_counts,
@@ -237,7 +255,10 @@ if menu == "Dashboard":
                 hole=0.4
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(
+                fig,
+                use_container_width=True
+            )
 
         else:
 
@@ -303,7 +324,10 @@ elif menu == "Add Job Opening":
             min_value=0
         )
 
-        currency = st.selectbox("Currency", ["INR", "USD"])
+        currency = st.selectbox(
+            "Currency",
+            ["INR", "USD"]
+        )
 
         description = st.text_area("Job Description")
 
@@ -317,21 +341,34 @@ elif menu == "Add Job Opening":
             STATUSES
         )
 
-        submitted = st.form_submit_button("Add Job Opening")
+        submitted = st.form_submit_button(
+            "Add Job Opening"
+        )
 
         if submitted:
 
-            if not title.strip() or not company.strip() or not location.strip():
+            if (
+                not title.strip()
+                or not company.strip()
+                or not location.strip()
+            ):
 
-                st.error("Please enter title, company and location.")
+                st.error(
+                    "Please enter job title, company and location."
+                )
 
             elif max_exp < min_exp or max_salary < min_salary:
 
-                st.error("Maximum values cannot be lower than minimum values.")
+                st.error(
+                    "Maximum values cannot be lower than minimum values."
+                )
 
-            elif application_url.strip() and not valid_url(application_url.strip()):
+            elif (
+                application_url.strip()
+                and not valid_url(application_url.strip())
+            ):
 
-                st.error("Enter a valid application URL.")
+                st.error("Please enter a valid application URL.")
 
             else:
 
@@ -357,9 +394,12 @@ elif menu == "Add Job Opening":
                 )
 
                 st.session_state.jobs = df
+
                 save_data(df)
 
-                st.success("Job opening added successfully!")
+                st.success(
+                    "Job opening added successfully!"
+                )
 
                 st.rerun()
 
@@ -420,31 +460,42 @@ elif menu == "Manage Jobs":
             new_min_exp = st.number_input(
                 "Minimum Experience",
                 min_value=0,
-                value=safe_number(selected["minimumExperience"])
+                value=safe_number(
+                    selected["minimumExperience"]
+                )
             )
 
             new_max_exp = st.number_input(
                 "Maximum Experience",
                 min_value=0,
-                value=safe_number(selected["maximumExperience"])
+                value=safe_number(
+                    selected["maximumExperience"]
+                )
             )
 
             new_min_salary = st.number_input(
                 "Minimum Salary",
                 min_value=0,
-                value=safe_number(selected["minimumSalary"])
+                value=safe_number(
+                    selected["minimumSalary"]
+                )
             )
 
             new_max_salary = st.number_input(
                 "Maximum Salary",
                 min_value=0,
-                value=safe_number(selected["maximumSalary"])
+                value=safe_number(
+                    selected["maximumSalary"]
+                )
             )
 
             new_currency = st.selectbox(
                 "Currency",
                 ["INR", "USD"],
-                index=0 if str(selected["currency"]) != "USD" else 1
+                index=(
+                    1 if str(selected["currency"]) == "USD"
+                    else 0
+                )
             )
 
             new_description = st.text_area(
@@ -457,11 +508,14 @@ elif menu == "Manage Jobs":
                 str(selected["applicationURL"])
             )
 
-            current_status = str(selected["applicationStatus"])
+            current_status = str(
+                selected["applicationStatus"]
+            )
 
             status_index = (
                 STATUSES.index(current_status)
-                if current_status in STATUSES else 0
+                if current_status in STATUSES
+                else 0
             )
 
             new_status = st.selectbox(
@@ -470,19 +524,35 @@ elif menu == "Manage Jobs":
                 index=status_index
             )
 
-            update = st.form_submit_button("Save Changes")
+            update = st.form_submit_button(
+                "Save Changes"
+            )
 
             if update:
 
-                if not new_title.strip() or not new_company.strip() or not new_location.strip():
+                if (
+                    not new_title.strip()
+                    or not new_company.strip()
+                    or not new_location.strip()
+                ):
 
-                    st.error("Title, company and location are required.")
+                    st.error(
+                        "Title, company and location are required."
+                    )
 
-                elif new_max_exp < new_min_exp or new_max_salary < new_min_salary:
+                elif (
+                    new_max_exp < new_min_exp
+                    or new_max_salary < new_min_salary
+                ):
 
-                    st.error("Maximum values cannot be lower than minimum values.")
+                    st.error(
+                        "Maximum values cannot be lower than minimum values."
+                    )
 
-                elif new_url.strip() and not valid_url(new_url.strip()):
+                elif (
+                    new_url.strip()
+                    and not valid_url(new_url.strip())
+                ):
 
                     st.error("Enter a valid application URL.")
 
@@ -506,21 +576,28 @@ elif menu == "Manage Jobs":
                     df.loc[idx, "applicationStatus"] = new_status
 
                     st.session_state.jobs = df
+
                     save_data(df)
 
-                    st.success("Job updated successfully!")
+                    st.success(
+                        "Job updated successfully!"
+                    )
 
                     st.rerun()
 
         st.divider()
 
-        if st.button("Delete Selected Job", type="primary"):
+        if st.button(
+            "Delete Selected Job",
+            type="primary"
+        ):
 
             df = df[
                 df["job_id"].astype(str) != selected_id
             ].copy()
 
             st.session_state.jobs = df
+
             save_data(df)
 
             st.success("Job deleted successfully!")
@@ -529,248 +606,57 @@ elif menu == "Manage Jobs":
 
 
 # ==========================================
-# 7. SEARCH & APPLY
-# ==========================================
-
-elif menu == "Search & Apply":
-
-    st.header("Discover and Apply for Jobs")
-
-    search = st.text_input(
-        "Search by job title, company or skills"
-    )
-
-    filtered = df.copy()
-
-    if search:
-
-        mask = (
-            filtered["title"].astype(str).str.contains(
-                search, case=False, na=False, regex=False
-            )
-            |
-            filtered["companyName"].astype(str).str.contains(
-                search, case=False, na=False, regex=False
-            )
-            |
-            filtered["tagsAndSkills"].astype(str).str.contains(
-                search, case=False, na=False, regex=False
-            )
-        )
-
-        filtered = filtered[mask]
-
-    # Show every available location
-
-    locations = sorted(
-        df["jobLocation"]
-        .dropna()
-        .astype(str)
-        .str.strip()
-        .loc[lambda x: x != ""]
-        .unique()
-        .tolist()
-    )
-
-    selected_location = st.selectbox(
-        "Filter by Location",
-        ["All"] + locations
-    )
-
-    if selected_location != "All":
-
-        filtered = filtered[
-            filtered["jobLocation"].astype(str).str.strip()
-            == selected_location
-        ]
-
-    st.write(f"Matching jobs: {len(filtered)}")
-
-    if not filtered.empty:
-
-        st.dataframe(
-            filtered[
-                [
-                    "job_id",
-                    "title",
-                    "companyName",
-                    "jobLocation",
-                    "tagsAndSkills",
-                    "minimumExperience",
-                    "maximumExperience",
-                    "minimumSalary",
-                    "maximumSalary",
-                    "currency",
-                    "applicationStatus"
-                ]
-            ],
-            use_container_width=True,
-            hide_index=True
-        )
-
-        st.divider()
-
-        st.subheader("View Job Details and Apply")
-
-        selected_id = st.selectbox(
-            "Select a job",
-            filtered["job_id"].astype(str).tolist(),
-            format_func=lambda x: (
-                f"{filtered.loc[filtered['job_id'].astype(str) == x, 'title'].iloc[0]}"
-                f" - {filtered.loc[filtered['job_id'].astype(str) == x, 'companyName'].iloc[0]}"
-            )
-        )
-
-        job = filtered[
-            filtered["job_id"].astype(str) == selected_id
-        ].iloc[0]
-
-        st.subheader(str(job["title"]))
-
-        st.write("**Company:**", job["companyName"])
-
-        st.write("**Location:**", job["jobLocation"])
-
-        st.write("**Skills:**", job["tagsAndSkills"])
-
-        st.write(
-            "**Experience:**",
-            f"{job['minimumExperience']} - "
-            f"{job['maximumExperience']} years"
-        )
-
-        st.write(
-            "**Salary:**",
-            f"{job['minimumSalary']} - "
-            f"{job['maximumSalary']} {job['currency']}"
-        )
-
-        st.write("**Job Description:**")
-
-        st.write(job["jobDescription"])
-
-        st.write(
-            "**Current Status:**",
-            job["applicationStatus"]
-        )
-
-        st.divider()
-
-        # APPLY BUTTON LOGIC
-
-        application_url = str(job["applicationURL"]).strip()
-
-        if application_url and valid_url(application_url):
-
-            st.link_button(
-                "🚀 Apply Now",
-                application_url,
-                type="primary"
-            )
-
-        else:
-
-            search_query = quote_plus(
-                f"{job['title']} {job['companyName']} official careers apply"
-            )
-
-            google_url = (
-                f"https://www.google.com/search?q={search_query}"
-            )
-
-            st.link_button(
-                "🔎 Find Application Link",
-                google_url,
-                type="primary"
-            )
-
-            st.caption(
-                "Search for the company's official application page. "
-                "Verify the vacancy before applying."
-            )
-
-        st.divider()
-
-        # UPDATE APPLICATION STATUS
-
-        st.subheader("Update Application Status")
-
-        current_status = str(job["applicationStatus"])
-
-        new_status = st.selectbox(
-            "Select your application status",
-            STATUSES,
-            index=(
-                STATUSES.index(current_status)
-                if current_status in STATUSES else 0
-            ),
-            key=f"status_{selected_id}"
-        )
-
-        if st.button("Save Application Status", type="primary"):
-
-            idx = df.index[
-                df["job_id"].astype(str) == selected_id
-            ][0]
-
-            df.loc[idx, "applicationStatus"] = new_status
-
-            st.session_state.jobs = df
-            save_data(df)
-
-            st.success(
-                f"Application status updated to {new_status}!"
-            )
-
-            st.rerun()
-
-    else:
-
-        st.info("No matching jobs found.")
-
-    st.divider()
-
-    st.download_button(
-        "📥 Download Job Records as CSV",
-        data=filtered.to_csv(index=False).encode("utf-8"),
-        file_name="job_openings.csv",
-        mime="text/csv"
-    )
-
-
-# ==========================================
-# 8. APPLICATION TRACKER
+# 7. APPLICATION TRACKER
 # ==========================================
 
 elif menu == "Application Tracker":
 
     st.header("My Application Tracker")
 
-    st.caption("Track the progress of your job applications.")
+    st.caption(
+        "Track the progress of your job applications."
+    )
 
     my_applications = df[
         df["applicationStatus"].isin(
-            ["Applied", "Interview", "Rejected", "Offer Received"]
+            [
+                "Applied",
+                "Interview",
+                "Rejected",
+                "Offer Received"
+            ]
         )
     ].copy()
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("Total Applications", len(my_applications))
+    c1.metric(
+        "Total Applications",
+        len(my_applications)
+    )
 
     c2.metric(
         "Interviews",
-        (my_applications["applicationStatus"] == "Interview").sum()
+        (
+            my_applications["applicationStatus"]
+            == "Interview"
+        ).sum()
     )
 
     c3.metric(
         "Rejected",
-        (my_applications["applicationStatus"] == "Rejected").sum()
+        (
+            my_applications["applicationStatus"]
+            == "Rejected"
+        ).sum()
     )
 
     c4.metric(
         "Offers Received",
-        (my_applications["applicationStatus"] == "Offer Received").sum()
+        (
+            my_applications["applicationStatus"]
+            == "Offer Received"
+        ).sum()
     )
 
     st.divider()
@@ -779,7 +665,7 @@ elif menu == "Application Tracker":
 
         st.info(
             "No applications tracked yet. "
-            "Go to Search & Apply and update your status."
+            "Update application status in Manage Jobs."
         )
 
     else:
@@ -839,7 +725,10 @@ elif menu == "Application Tracker":
             .reset_index()
         )
 
-        summary.columns = ["Status", "Applications"]
+        summary.columns = [
+            "Status",
+            "Applications"
+        ]
 
         fig = px.bar(
             summary,
